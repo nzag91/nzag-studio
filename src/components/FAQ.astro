@@ -1,0 +1,58 @@
+---
+const faqs = [
+  {
+    q: "Why $2,500/month — isn't that expensive?",
+    a: "Compare it to hiring a copywriter, videographer, media buyer, and developer separately. You'd spend 3–4x that before anyone had even launched the first ad. $2,500 is one flat fee for the entire system, built and run by the same person.",
+  },
+  {
+    q: "Why one person and not a full agency?",
+    a: "Because siloed teams are where messages die. When the strategist, the copywriter, and the developer are different people, the brief travels through too many hands. I write the ad copy knowing exactly what the landing page says — because I write both.",
+  },
+  {
+    q: "How long until I see results?",
+    a: "Month 1 is the build. You won't have meaningful data until the campaign is live and has run for a few weeks. Realistically, evaluate performance at the end of Month 2. That's why the minimum is 3 months — anything shorter isn't enough runway to test, learn, and optimise.",
+  },
+  {
+    q: "What if the ads don't work?",
+    a: "No ad campaign comes with a guarantee — anyone who tells you otherwise is lying. What I can guarantee is that every decision is data-driven, every creative is purpose-built, and you get a clear picture of what's working and what isn't every month. We optimise based on what the numbers actually say.",
+  },
+  {
+    q: "Why a 3-month minimum?",
+    a: "Because good lead gen takes time. Month 1 is building. Month 2 is learning. Month 3 is where the optimisations compound and the system starts performing. Stopping at Month 1 is like planting a seed and digging it up to check if it's growing.",
+  },
+];
+---
+
+<section class="py-24 px-6 border-t border-[#1B2A4A]/10">
+  <div class="max-w-3xl mx-auto">
+    <p class="eyebrow mb-4">FAQ</p>
+    <h2 class="text-4xl md:text-5xl text-[#1B2A4A] mb-16 leading-tight">
+      Questions you're probably thinking.
+    </h2>
+    <div>
+      {
+        faqs.map((faq) => (
+          <details class="group border-t border-[#1B2A4A]/10 last:border-b">
+            <summary class="py-6 flex justify-between items-start gap-4 cursor-pointer list-none">
+              <span class="text-[#1B2A4A] font-medium text-lg leading-snug">
+                {faq.q}
+              </span>
+              <span class="text-[#C8852A] text-2xl flex-shrink-0 mt-0.5 leading-none select-none transition-transform duration-200 group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <p class="text-[#1B2A4A]/70 pb-6 leading-relaxed pr-12">
+              {faq.a}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

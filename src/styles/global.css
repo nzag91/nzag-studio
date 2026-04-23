@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F4EF;
+  --color-cream-dark: #EDE9E1;
+  --color-navy: #1B2A4A;
+  --color-navy-light: #2E4170;
+  --color-amber: #C8852A;
+  --color-amber-dark: #b07522;
+
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.eyebrow {
+  color: var(--color-amber);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--color-amber);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: var(--color-amber-dark);
+}
+
+.cta-button.cta-sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+}

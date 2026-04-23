@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "NZAG Studio — Lead gen that actually looks good. And converts.",
+  description = "NZAG Studio builds lead generation systems on Meta for service-based businesses in Singapore. The ad, the copy, the landing page — one system, one person.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://assets.calendly.com/assets/external/widget.css"
+      rel="stylesheet"
+    />
+    <script
+      src="https://assets.calendly.com/assets/external/widget.js"
+      async></script>
+  </head>
+  <body>
+    <slot />
+
+    <script is:inline>
+      document.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        const trigger = target.closest("[data-calendly]");
+        if (!trigger) return;
+        e.preventDefault();
+        const url = trigger.getAttribute("data-calendly");
+        if (window.Calendly && url) {
+          window.Calendly.initPopupWidget({ url });
+        } else if (url) {
+          window.open(url, "_blank");
+        }
+      });
+    </script>
+  </body>
+</html>
